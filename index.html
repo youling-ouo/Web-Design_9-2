@@ -31,14 +31,14 @@ ul{
     display: none;             /* 預設ul不顯示 */
 }
 
-/* 第二層選單上方的透明感應橋樑，填補 top: 130% 的縫隙 */
+/* 第二層選單上方的透明感應橋樑：改用固定高度(15px)，只填補縫隙不蓋住第一層 */
 .menu > li > ul::before {
     content: "";
     position: absolute;
-    top: -35%;                 /* 往上延伸涵蓋縫隙 */
-    left: -20%;                /* 往左延伸對齊第一層 */
+    top: -15px;
+    left: -20%;
     width: 120%;
-    height: 35%;
+    height: 15px;
     background: transparent;
 }
 
@@ -48,14 +48,14 @@ ul{
     left: 100%;
 }
 
-/* 第三層選單左側的透明感應橋樑，避免滑鼠斜移時選單消失 */
+/* 第三層選單左側的透明感應橋樑：改用固定高度避免往上凸出蓋住第二層 */
 .menu ul li > ul::before {
     content: "";
     position: absolute;
-    top: -50%;
+    top: 0;
     left: -10px;
     width: 15px;
-    height: 150%;
+    height: 100%;
     background: transparent;
 }
 
